@@ -3,6 +3,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:reestruturando_projeto/builders/observable_builder.dart';
 import 'package:reestruturando_projeto/controllers/change_state.dart';
 
+import 'controllers/observable_counter.dart';
+
 void main() {
   group('Should test ObservableBuilder', () {
     testWidgets('Should test increment Widget', (widgetTests) async {
@@ -33,7 +35,7 @@ class _CounterWidget extends StatefulWidget {
 }
 
 class __CounterWidgetState extends State<_CounterWidget> {
-  final _counter = _ObservableCounter();
+  final _counter = ObservableCounter();
 
   @override
   Widget build(BuildContext context) {
@@ -49,14 +51,5 @@ class __CounterWidgetState extends State<_CounterWidget> {
         ),
       ],
     );
-  }
-}
-
-class _ObservableCounter extends ChangeState {
-  int count = 0;
-
-  void increment() {
-    count++;
-    notifyCallback();
   }
 }
