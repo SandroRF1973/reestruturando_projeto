@@ -1,14 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:reestruturando_projeto/builders/observable_builder.dart';
-import 'package:reestruturando_projeto/controllers/change_state.dart';
 
-import 'controllers/observable_counter.dart';
+import 'widgets/counter_widget.dart';
 
 void main() {
   group('Should test ObservableBuilder', () {
     testWidgets('Should test increment Widget', (widgetTests) async {
-      await widgetTests.pumpWidget(const MaterialApp(home: _CounterWidget()));
+      await widgetTests.pumpWidget(const MaterialApp(home: CounterWidget()));
       final findText = find.text('Valor do counter: 0');
       final findButton = find.byKey(const Key(incrementButtonKey));
 
@@ -23,33 +21,4 @@ void main() {
       expect(nextCounterText, findsOneWidget);
     });
   });
-}
-
-const incrementButtonKey = 'increment_key';
-
-class _CounterWidget extends StatefulWidget {
-  const _CounterWidget();
-
-  @override
-  State<_CounterWidget> createState() => __CounterWidgetState();
-}
-
-class __CounterWidgetState extends State<_CounterWidget> {
-  final _counter = ObservableCounter();
-
-  @override
-  Widget build(BuildContext context) {
-    return Column(
-      children: [
-        ObservableBuilder(observable: _counter, builder: (context, child) => Text('Valor do counter: ${_counter.count}')),
-        ElevatedButton(
-          key: const Key(incrementButtonKey),
-          onPressed: () {
-            _counter.increment();
-          },
-          child: const Text('Incrementar'),
-        ),
-      ],
-    );
-  }
 }
