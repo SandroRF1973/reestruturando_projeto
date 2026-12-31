@@ -3,6 +3,7 @@ import 'package:reestruturando_projeto/builders/observable_builder.dart';
 
 import '../controllers/observable_counter.dart';
 
+@visibleForTesting
 class CounterWidget extends StatefulWidget {
   const CounterWidget({super.key});
 
