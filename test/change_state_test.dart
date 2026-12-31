@@ -1,11 +1,12 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:reestruturando_projeto/controllers/change_state.dart';
+
+import 'controllers/counter_change_state.dart';
 
 void main() {
   group('Should test ChangeState', () {
     test('Should increment counter', () {
       // Arrange
-      final _CounterChangeState changeState = _CounterChangeState();
+      final CounterChangeState changeState = CounterChangeState();
 
       // Act
       changeState.increment();
@@ -17,7 +18,7 @@ void main() {
     test('Should execute callback', () {
       // Arrange
       bool callbackExecuted = false;
-      final _CounterChangeState changeState = _CounterChangeState();
+      final CounterChangeState changeState = CounterChangeState();
 
       void callback() {
         callbackExecuted = true;
@@ -33,13 +34,4 @@ void main() {
       expect(callbackExecuted, true);
     });
   });
-}
-
-class _CounterChangeState extends ChangeState {
-  int counter = 0;
-
-  void increment() {
-    counter++;
-    notifyCallback();
-  }
 }
